@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Password Generator – Secure, Offline &amp; Private</title>
+<meta name="description" content="Secure password, passphrase and PIN generator. Runs 100% in your browser with the Web Crypto API – nothing is sent or stored. English / Suomi.">
+<meta name="keywords" content="password generator, passphrase, pin, secure, offline, privacy, salasanageneraattori">
+<meta name="author" content="Millaceedee">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://millaceedee.github.io/Password-Generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Password Generator">
+<meta property="og:title" content="Password Generator – Secure, Offline &amp; Private">
+<meta property="og:description" content="Generate strong passwords, passphrases and PINs locally in your browser. No servers, no tracking.">
+<meta property="og:url" content="https://millaceedee.github.io/Password-Generator/">
+<meta property="og:image" content="https://millaceedee.github.io/Password-Generator/images/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Password Generator by Millaceedee – green terminal style password preview">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fi_FI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Password Generator – Secure, Offline &amp; Private">
+<meta name="twitter:description" content="Generate strong passwords, passphrases and PINs locally in your browser.">
+<meta name="twitter:image" content="https://millaceedee.github.io/Password-Generator/images/preview.png">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<link rel="manifest" href="images/site.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="container">
+  <button id="lang" class="chip lang" type="button" aria-label="Language">FI</button>
+  <h1 data-i18n="title">Password Generator</h1>
+  <p class="sub" data-i18n="sub"></p>
+
+  <div class="tabs" role="tablist" id="modes">
+    <button type="button" class="tab" data-mode="password" data-i18n="mPassword"></button>
+    <button type="button" class="tab" data-mode="phrase" data-i18n="mPhrase"></button>
+    <button type="button" class="tab" data-mode="pin" data-i18n="mPin"></button>
+  </div>
+
+  <label class="row" for="len"><span><span data-i18n="length"></span>: <b id="lenV"></b></span></label>
+  <input type="range" id="len">
+
+  <div class="opts">
+    <label class="cb" data-modes="password"><input type="checkbox" id="lower" checked><i></i><span data-i18n="lower"></span></label>
+    <label class="cb" data-modes="password"><input type="checkbox" id="upper" checked><i></i><span data-i18n="upper"></span></label>
+    <label class="cb" data-modes="password"><input type="checkbox" id="digit" checked><i></i><span data-i18n="digit"></span></label>
+    <label class="cb" data-modes="password"><input type="checkbox" id="sym" checked><i></i><span data-i18n="sym"></span></label>
+    <label class="cb" data-modes="password"><input type="checkbox" id="amb"><i></i><span data-i18n="amb"></span></label>
+    <label class="cb" data-modes="phrase"><input type="checkbox" id="cap" checked><i></i><span data-i18n="cap"></span></label>
+    <label class="cb" data-modes="phrase"><input type="checkbox" id="pnum" checked><i></i><span data-i18n="pnum"></span></label>
+  </div>
+
+  <div class="row"><label for="count" data-i18n="count"></label>
+    <select id="count"><option>1</option><option>5</option><option>10</option></select></div>
+
+  <div id="out" class="out" aria-live="polite"></div>
+
+  <div class="meter"><div class="bars" id="bars"><i></i><i></i><i></i><i></i></div>
+    <span id="strength"></span><span id="bits" class="dim"></span></div>
+
+  <button id="gen" class="main" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span data-i18n="gen"></span></button>
+  <p class="note" data-i18n="note"></p>
+</main>
+<footer>
+  <a href="https://gitlab.com/Millaceedee" target="_blank" rel="noopener noreferrer">Millaceedee</a> © 2026. <span data-i18n="license"></span> <a href="LICENSE" target="_blank" rel="noopener">MIT License</a>.
+</footer>
+<script src="js/app.js"></script>
+</body>
+</html>
