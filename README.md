@@ -15,7 +15,7 @@ This project provides a fast, privacy-focused tool for generating credentials wi
 
 With Password Generator, you can create:
 - **Passwords** with customizable length and character options (lowercase, uppercase, digits, symbols, and excluding ambiguous characters)
-- **Passphrases** with configurable length, capitalization and numbers
+- **Passphrases** made of random pronounceable words, joined with randomly chosen symbols or digits (a new one for every gap)
 - **PINs** for quick numeric codes
 
 The app is useful for:
@@ -29,7 +29,8 @@ The app is useful for:
 - Uses the Web Crypto API (`crypto.getRandomValues`) for cryptographic randomness
 - Works offline with no backend or data storage
 - Generate multiple results at once (1, 5 or 10)
-- Strength indicator and estimated entropy in bits
+- 5-level strength meter with estimated entropy in bits
+- Educational crack-time estimates for online, single-GPU and large-cluster attacks, with a warning about their limits
 - English / Finnish (`FI`) language support
 
 ## How it works

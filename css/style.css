@@ -4,7 +4,10 @@ html,body{min-height:100%;margin:0}
 body{background:radial-gradient(900px 500px at 50% 20%,rgba(var(--ac-rgb),.08),transparent 70%),var(--bg);color:var(--ac);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh}
 button,select{font:inherit;color:inherit;cursor:pointer}
 .container{position:relative;background:var(--card);border:1px solid var(--ac);border-radius:12px;box-shadow:0 0 24px rgba(var(--ac-rgb),.2);padding:28px;width:calc(100% - 32px);max-width:520px;margin:auto 16px;margin-block:24px}
-h1{margin:0 0 4px;text-align:center;font-size:1.7em;text-shadow:0 0 10px rgba(var(--ac-rgb),.5)}
+.hero{text-align:center;margin:4px 0 10px}
+.logo{display:block;margin:0 auto 8px;color:var(--ac);filter:drop-shadow(0 0 8px rgba(var(--ac-rgb),.7))}
+h1{margin:0 0 4px;text-align:center;font-size:1.7em;font-family:var(--mono);letter-spacing:-.02em;text-shadow:0 0 12px rgba(var(--ac-rgb),.6)}
+.tag{margin:0;color:var(--dim);font-family:var(--mono);font-size:.78em;letter-spacing:.08em;text-transform:uppercase}
 .sub{text-align:center;color:var(--dim);font-size:.9em;margin:0 0 20px}
 .chip.lang{position:absolute;top:14px;right:14px;background:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.8em;color:var(--ac);transition:.2s}
 .chip.lang:hover{border-color:var(--ac);box-shadow:0 0 10px rgba(var(--ac-rgb),.4)}
@@ -33,10 +36,21 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .pw.ok span{color:#fff}
 .meter{display:flex;align-items:center;gap:10px;font-size:.85em;margin-bottom:18px;flex-wrap:wrap}
 .bars{display:flex;gap:4px}
-.bars i{width:28px;height:7px;border-radius:2px;background:#1a1a1a;transition:.3s}
+.bars i{width:24px;height:7px;border-radius:2px;background:#1a1a1a;transition:.3s}
 .bars.s1 i:nth-child(-n+1){background:var(--weak)}
-.bars.s2 i:nth-child(-n+2){background:var(--mid)}
-.bars.s3 i:nth-child(-n+3),.bars.s4 i{background:var(--ac);box-shadow:0 0 8px rgba(var(--ac-rgb),.6)}
+.bars.s2 i:nth-child(-n+2){background:#ff7a3d}
+.bars.s3 i:nth-child(-n+3){background:var(--mid)}
+.bars.s4 i:nth-child(-n+4){background:#9be83a}
+.bars.s5 i{background:var(--ac);box-shadow:0 0 8px rgba(var(--ac-rgb),.6)}
+.crack{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 18px;font-size:.85em;background:rgba(var(--ac-rgb),.03)}
+.crack[hidden]{display:none}
+.crack h2{margin:0 0 8px;font-size:.78em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.crack dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0}
+.crack dt{color:var(--dim)}
+.crack dd{margin:0;text-align:right;font-family:var(--mono);font-weight:700}
+.crack.l1 dd,.crack.l2 dd{color:var(--weak)}.crack.l3 dd{color:var(--mid)}
+.warn{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--dim);font-size:.9em;line-height:1.45}
+.warn::before{content:"\26A0  ";color:var(--mid)}
 .dim{color:var(--dim);font-family:var(--mono)}
 .main{display:flex;margin:0 auto;align-items:center;gap:8px;background:var(--ac);color:#000;border:0;border-radius:6px;padding:12px 28px;font-size:1.05em;font-weight:700;transition:.2s}
 .main:hover{background:#00cc33;transform:translateY(-2px);box-shadow:0 0 16px rgba(var(--ac-rgb),.45)}

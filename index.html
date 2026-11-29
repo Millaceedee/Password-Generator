@@ -20,7 +20,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Password Generator by Millaceedee – green terminal style password preview">
+<meta property="og:image:alt" content="Password Generator by Millaceedee – neon green lock logo with a passphrase and crack time estimate">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fi_FI">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,11 @@
 <body>
 <main class="container">
   <button id="lang" class="chip lang" type="button" aria-label="Language">FI</button>
-  <h1 data-i18n="title">Password Generator</h1>
+  <header class="hero">
+    <svg class="logo" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M20 28v-7a12 12 0 0 1 24 0v7"/><rect x="11" y="28" width="42" height="28" rx="6"/><circle cx="22" cy="42" r="2.6" fill="currentColor" stroke="none"/><circle cx="32" cy="42" r="2.6" fill="currentColor" stroke="none"/><circle cx="42" cy="42" r="2.6" fill="currentColor" stroke="none"/></svg>
+    <h1 data-i18n="title">Password Generator</h1>
+    <p class="tag" data-i18n="tag"></p>
+  </header>
   <p class="sub" data-i18n="sub"></p>
 
   <div class="tabs" role="tablist" id="modes">
@@ -57,6 +61,7 @@
     <label class="cb" data-modes="password"><input type="checkbox" id="sym" checked><i></i><span data-i18n="sym"></span></label>
     <label class="cb" data-modes="password"><input type="checkbox" id="amb"><i></i><span data-i18n="amb"></span></label>
     <label class="cb" data-modes="phrase"><input type="checkbox" id="cap" checked><i></i><span data-i18n="cap"></span></label>
+    <label class="cb" data-modes="phrase"><input type="checkbox" id="rsep" checked><i></i><span data-i18n="rsep"></span></label>
     <label class="cb" data-modes="phrase"><input type="checkbox" id="pnum" checked><i></i><span data-i18n="pnum"></span></label>
   </div>
 
@@ -65,8 +70,14 @@
 
   <div id="out" class="out" aria-live="polite"></div>
 
-  <div class="meter"><div class="bars" id="bars"><i></i><i></i><i></i><i></i></div>
+  <div class="meter"><div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i></div>
     <span id="strength"></span><span id="bits" class="dim"></span></div>
+
+  <section class="crack" id="crack" aria-label="Crack time">
+    <h2 data-i18n="crackTitle"></h2>
+    <dl><dt data-i18n="sc1"></dt><dd id="c1"></dd><dt data-i18n="sc2"></dt><dd id="c2"></dd><dt data-i18n="sc3"></dt><dd id="c3"></dd></dl>
+    <p class="warn" id="warn"></p>
+  </section>
 
   <button id="gen" class="main" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span data-i18n="gen"></span></button>
   <p class="note" data-i18n="note"></p>
